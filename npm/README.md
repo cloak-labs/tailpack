@@ -20,7 +20,8 @@ The unused dialog that shares Button’s file contributes no candidates.
 Edit `sample/tailpack.json` to try your own exports. For editor validation, map it to
 `node_modules/@crosswindcss/tailpack/schema/tailpack.v1.json` in your editor settings.
 
-The wrapper supports macOS and glibc Linux on x64 and ARM64, and Windows x64.
+The wrapper supports macOS and Linux (glibc 2.34 or newer) on x64 and ARM64,
+and Windows x64.
 It needs the matching optional platform package. If your install omits it, run
 `npm install --include=optional` on the target machine. Other targets, including
 musl Linux, can build the source archive with Rust, Cargo and Git.

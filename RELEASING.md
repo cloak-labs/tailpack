@@ -50,7 +50,9 @@ against the new upstream packages. Check both Cargo and npm versions.
    Compare each registry tarball with its reviewed digest before continuing.
    A retry may skip an existing version only if its bytes match. Publish
    the wrapper last.
-5. Run `node scripts/test-package.mjs --published` on all five platforms.
+5. Run [Verify published npm packages](.github/workflows/published.yml)
+   on the release revision in GitHub Actions. Check all five platforms.
+   To repeat one check locally, run `node scripts/test-package.mjs --published`.
    Verify `npm install -D @crosswindcss/tailpack` and the demo with a fresh
    lockfile. Tag the reviewed revision and attach the checksums and npm
    archives to the GitHub release.

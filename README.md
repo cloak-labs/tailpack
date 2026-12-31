@@ -35,9 +35,10 @@ npm exec --offline -- tailpack demo
 ```
 
 Keep optional dependencies enabled. The wrapper selects a binary for macOS
-or glibc Linux on x64 or arm64, or Windows x64. For other systems, including
-musl Linux, use the Cargo instructions above. The Rust extractor is pinned
-to a Git commit, so installing by crate name from crates.io is unavailable.
+or Linux (glibc 2.34 or newer) on x64 or arm64, or Windows x64. For other
+systems, including musl Linux, use the Cargo instructions above. The Rust
+extractor is pinned to a Git commit, so installing by crate name from
+crates.io is unavailable.
 
 ## Try the editable example
 
