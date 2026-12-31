@@ -3,7 +3,7 @@ name: Bug report
 about: Reproduce an installation, selection or tracing problem
 ---
 
-For sensitive issues use [private reporting](https://github.com/cloak-labs/tailpack/security/advisories/new).
+For sensitive issues use [private reporting](https://github.com/crosswind-labs/tailpack/security/advisories/new).
 
 ## Expected and actual result
 

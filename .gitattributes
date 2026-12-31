@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.crate binary
 third-party/THIRD_PARTY_NOTICES.txt -text -diff
+
+# Preserve the significant trailing spaces in the upstream Slim fixture.
+vendor/tailwindcss/src/extractor/pre_processors/slim.rs whitespace=-blank-at-eol

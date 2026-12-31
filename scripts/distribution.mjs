@@ -43,7 +43,7 @@ export async function nativeInputs(crate) {
   const lock = await readFile(join(crate, "Cargo.lock"));
   const notice = await readFile(join(thirdParty, "THIRD_PARTY_NOTICES.txt"));
   if (
-    manifest.format !== 1 ||
+    manifest.format !== 2 ||
     sha256(lock) !== manifest.cargoLockSha256 ||
     sha256(notice) !== manifest.noticeSha256 ||
     !Array.isArray(manifest.packages) ||
@@ -56,7 +56,14 @@ export async function nativeInputs(crate) {
     ["THIRD_PARTY_NOTICES.txt", join(thirdParty, "THIRD_PARTY_NOTICES.txt")],
   ]);
   const mpl = manifest.packages.filter((pkg) => /MPL-2\.0/.test(pkg.declaredLicense));
-  if (!mpl.length) throw new Error("Missing MPL source evidence");
+  if (Object.keys(manifest.sources).length !== mpl.length)
+    throw new Error("Source archive inventory differs from the MPL dependencies");
+  const extractorLicense = await readFile(join(crate, "vendor/tailwindcss/LICENSE"));
+  if (
+    sha256(extractorLicense) !== manifest.extractor?.licenseSha256 ||
+    !notice.includes(extractorLicense.toString().trimEnd())
+  )
+    throw new Error("Missing Tailwind extractor license in the native distribution");
   const deps = lock.toString("utf8").split("[[package]]");
   for (const pkg of mpl) {
     const filename = `${pkg.name}-${pkg.version}.crate`;

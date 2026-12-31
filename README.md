@@ -9,41 +9,51 @@ Build a catalog once. Later, select any combination of entries without the
 original source tree. Tailwind turns the selected candidates into CSS using
 your own theme. Tailpack runs locally and never executes your application.
 
-## Try it
+## Install
 
-Choose [npm](#npm) for a prebuilt CLI or [Cargo](#cargo) to build it from
-source. Both run the same [offline demo](examples/basic). It builds a
-catalog, removes the temporary sources and repeats the selection. Switching
-from Hero to FAQ drops Button’s hover rule.
+Pick one way to install Tailpack. All three run the same [offline demo](https://github.com/crosswind-labs/tailpack/tree/main/examples/basic).
+It builds a catalog, deletes its temporary source files and selects the same
+classes again. Switch from Hero to FAQ and Button’s hover rule drops out.
 
 ### npm
 
-With Node 22 or newer, install [`@crosswindcss/tailpack`](https://www.npmjs.com/package/@crosswindcss/tailpack)
-in your app. The unscoped `tailpack` package belongs to another project.
+Use [`@crosswindcss/tailpack`](https://www.npmjs.com/package/@crosswindcss/tailpack)
+for a project-local CLI. Commit your lockfile so teammates and CI use the same
+version. The unscoped `tailpack` npm package belongs to another project.
 
 ```sh
 npm install -D @crosswindcss/tailpack
 npm exec --offline -- tailpack demo
 ```
 
-Keep optional dependencies enabled. npm installs the matching binary for
-macOS or Linux (glibc 2.34 or newer) on x64 or arm64, or Windows x64.
-For other systems, including musl Linux, use Cargo.
+Use Node.js 22 or newer and keep optional dependencies enabled. npm selects a
+native binary for macOS or Linux on arm64 or x64, or for Windows x64. Linux
+binaries require glibc 2.34 or newer.
 
-### Cargo
+### Homebrew
 
-With Git and Rust 1.89 or newer, install the [tagged release](https://github.com/cloak-labs/tailpack/releases/tag/v0.1.0)
-from any directory. Cargo fetches the source and builds the standalone CLI.
+Install the prebuilt CLI on macOS or Linux through the [Crosswind tap](https://github.com/crosswind-labs/homebrew-tap).
+The formula supports arm64 and x64 and runs without Node.js or Rust.
 
 ```sh
-cargo install --git https://github.com/cloak-labs/tailpack --tag v0.1.0 --locked
+brew install crosswind-labs/tap/tailpack
 tailpack demo
 ```
 
-Tailpack depends on a pinned Git revision of Tailwind’s Rust extractor,
-which is unavailable on crates.io. Use the Git command above instead of
-`cargo install tailpack`. To install a local checkout, run
-`cargo install --path . --locked` from its root.
+### Cargo
+
+Build [Tailpack](https://crates.io/crates/tailpack) from source with Rust
+1.89 or newer. Use this option on systems without a matching binary, including
+musl Linux.
+
+```sh
+cargo install tailpack
+tailpack demo
+```
+
+For a reproducible build, use `cargo install tailpack --version 0.1.0 --locked`.
+If your shell cannot find `tailpack`, add Cargo’s bin directory to your PATH.
+The default on macOS and Linux is `$HOME/.cargo/bin`.
 
 ## Try the editable example
 
@@ -94,7 +104,7 @@ files. Keep routes, layouts and other sources until the catalog covers them.
 Use `source(none)` only when you can account for the complete source list.
 [See Tailwind’s source controls](https://tailwindcss.com/docs/detecting-classes-in-source-files).
 
-The [library and application example](examples/library) demonstrates shipping
+The [library and application example](https://github.com/crosswind-labs/tailpack/tree/main/examples/library) demonstrates shipping
 a catalog in an npm archive and selecting a component from the installed package.
 
 ## Commands
@@ -126,7 +136,7 @@ this tracing information.
 
 Paths are relative to `root`, which is relative to the configuration file.
 The default file is `tailpack.json`. Associate it in your editor with the
-[version 1 JSON Schema](npm/schema/tailpack.v1.json). The schema ships at
+[version 1 JSON Schema](https://github.com/crosswind-labs/tailpack/blob/main/npm/schema/tailpack.v1.json). The schema ships at
 `node_modules/@crosswindcss/tailpack/schema/tailpack.v1.json` in npm projects.
 
 This monorepo example keeps the config in `apps/shop`, uses a local alias and
@@ -208,6 +218,8 @@ dependency supplies styles, check its CSS separately.
 
 ## Library
 
+Add `tailpack` to your Rust project with `cargo add tailpack`.
+
 ```rust
 use tailpack::{Config, build};
 use std::path::Path;
@@ -232,13 +244,15 @@ cargo clippy --all-targets --locked -- -D warnings
 cargo test --locked
 ```
 
-See [the benchmark guide](benchmarks/README.md) for timing instructions
-and [the release checks](RELEASING.md) for platform and browser tests.
+See [the benchmark guide](https://github.com/crosswind-labs/tailpack/blob/main/benchmarks/README.md) for timing instructions
+and [the release checks](https://github.com/crosswind-labs/tailpack/blob/main/RELEASING.md) for platform and browser tests.
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](https://github.com/crosswind-labs/tailpack/blob/main/LICENSE).
 
 Parsing uses [Oxc](https://oxc.rs/).
-Candidate extraction uses the [Tailwind CSS Rust extractor](https://github.com/tailwindlabs/tailwindcss/tree/v4.1.18/crates/oxide).
-The upstream licenses still apply.
+Tailpack includes the [Tailwind CSS extractor](https://github.com/tailwindlabs/tailwindcss/tree/6db2a6d637ed12489f9fd5a64ca394d934eb14f4/crates/oxide)
+under its [MIT license](https://github.com/crosswind-labs/tailpack/blob/main/vendor/tailwindcss/LICENSE).
+The [source notes](https://github.com/crosswind-labs/tailpack/blob/main/vendor/tailwindcss/README.md)
+explain how to reproduce the snapshot.

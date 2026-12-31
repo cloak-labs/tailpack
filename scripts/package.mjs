@@ -47,7 +47,7 @@ try {
     cpu: [cpu],
     ...(os === "linux" ? { libc: ["glibc"] } : {}),
     tailpack: { commit, binarySha256: sha256(await readFile(packagedBinary)) },
-    files: ["bin", "LICENSE", "THIRD_PARTY_NOTICES.txt", "third-party-sources"],
+    files: ["bin", ...inputs.keys()],
   };
   await writeFile(join(directory, "package.json"), JSON.stringify(metadata, null, 2));
   await mkdir(resolve(values.output), { recursive: true });

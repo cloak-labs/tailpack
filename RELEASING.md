@@ -3,7 +3,8 @@
 The [checks](.github/workflows/release.yml) build five platform archives from
 one revision and test each with the npm launcher. The review job assembles
 the npm package, checks the artifacts and exercises a wrapper-only installation
-against a temporary registry on loopback. These jobs have read-only access.
+against a temporary registry on loopback. The Rust job checks the vendored extractor and installs a clean Cargo archive.
+All jobs have read-only access.
 They cannot publish packages.
 
 ## Test locally
@@ -27,12 +28,44 @@ node scripts/package.mjs --target darwin-arm64 --binary target/release/tailpack 
 node scripts/test-package.mjs --native-dir artifacts
 ```
 
-After any dependency change, check the locked dependency tree with
-`cargo audit`. Update the license inventory and source archives in
-`third-party`, including the hashes in its manifest. Compare license texts
-against the new upstream packages. Check both Cargo and npm versions.
+After changing dependencies, run `cargo audit` and review licenses in
+the normal and build dependency trees for all five targets. Update the
+notices, any required source archives and their hashes in `third-party`.
+Run `node scripts/check-notices.mjs` to check the inventory. The previous
+release included the MPL source archive for `bexpand`. Only ship it again
+if a future dependency graph includes that package.
 
-## Review and publish
+## Cargo
+
+Run from a clean checkout of the reviewed revision. Follow the
+[extractor refresh instructions](vendor/tailwindcss/README.md) when changing
+the pinned upstream revision. The crate must work without a Tailwind checkout,
+Python or Node.js on the user's system.
+
+```sh
+python3 scripts/vendor-oxide.py --check
+cargo package --locked --list
+cargo publish --locked --dry-run
+```
+
+Inspect the archive in `target/package`. Confirm the extracted package
+contains the MIT license, examples and test fixtures. After approval, run
+`cargo publish --locked` once with the intended crates.io account. Compare
+the public crate checksum with the reviewed file. In an empty directory
+use a new install root and test the documented command without `--locked`.
+
+```sh
+export CARGO_INSTALL_ROOT="$(mktemp -d)"
+cargo install tailpack
+"$CARGO_INSTALL_ROOT/bin/tailpack" demo
+```
+
+Keep a permanent record of the source commit and crate checksum. A version
+already on npm can have a separate Cargo packaging commit. Preserve the tag
+that identifies the published binaries. For 0.1.0, `v0.1.0` identifies the
+npm and Homebrew binaries and `cargo-v0.1.0` identifies the crate.
+
+## npm and native binaries
 
 1. Use the successful **main** workflow for the reviewed release commit.
    Download its combined `tailpack-<commit>` artifact into a fresh
@@ -56,3 +89,12 @@ against the new upstream packages. Check both Cargo and npm versions.
    Verify `npm install -D @crosswindcss/tailpack` and the demo with a fresh
    lockfile. Tag the reviewed revision and attach the checksums and npm
    archives to the GitHub release.
+
+## Homebrew
+
+The [tap](https://github.com/crosswind-labs/homebrew-tap) uses the same native
+archives as npm. Update the macOS and Linux URLs and SHA-256 digests from the
+published GitHub release manifest. Check the notices installed by the formula
+against each new archive, including source files when required. Run the
+formula tests and verify `brew install crosswind-labs/tap/tailpack` from a
+fresh tap before announcing an update.
