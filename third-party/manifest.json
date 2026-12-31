@@ -1,10 +1,8 @@
 {
-  "format": 1,
-  "cargoLockSha256": "6d36e3bdcccf554854ac977d09fb9c1b2fe68277e80f1c9560a7e65f14fb7585",
-  "noticeSha256": "c0adfd93c60df51a000e3b28c3a7472a832a101efd967bf95bcd06ff6f633749",
-  "sources": {
-    "bexpand-1.3.0.crate": "e1ce63d50fc72e4a9e5af8124f6abec44ce8515de0d51eac0179b71f3ef91411"
-  },
+  "format": 2,
+  "cargoLockSha256": "e8af0a00a419f61f0899ca1c72d86a43c1bc8e5a829618267be0fc11b378b0b2",
+  "noticeSha256": "50becaa86b0c013b81341ec126a72ccf6090dad59fae6a60a1450003529085ec",
+  "sources": {},
   "packages": [
     {
       "name": "aho-corasick",
@@ -114,16 +112,6 @@
       "licenseTexts": [
         "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
         "27995d58ad5c1145c1a8cd86244ce844886958a35eb2b78c6b772748669999ac"
-      ]
-    },
-    {
-      "name": "bexpand",
-      "version": "1.3.0",
-      "declaredLicense": "MPL-2.0",
-      "repository": "https://forge.axfive.net/Taylor/bexpand",
-      "licenseSource": null,
-      "licenseTexts": [
-        "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
       ]
     },
     {
@@ -246,16 +234,6 @@
       "licenseTexts": [
         "249fdb6694467dd615b259f7ddde07be3f8ae5a72cecebb0e24f6629af4215fe",
         "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6"
-      ]
-    },
-    {
-      "name": "classification-macros",
-      "version": "0.1.0",
-      "declaredLicense": null,
-      "repository": null,
-      "licenseSource": "https://github.com/tailwindlabs/tailwindcss/blob/6db2a6d637ed12489f9fd5a64ca394d934eb14f4/LICENSE",
-      "licenseTexts": [
-        "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
       ]
     },
     {
@@ -411,16 +389,6 @@
       ]
     },
     {
-      "name": "fast-glob",
-      "version": "0.4.5",
-      "declaredLicense": "MIT",
-      "repository": "https://github.com/oxc-project/fast-glob.git",
-      "licenseSource": "https://raw.githubusercontent.com/oxc-project/fast-glob/89aefb85d3d4202ddebc1d2b5cf5d905ede54815/LICENSE",
-      "licenseTexts": [
-        "6820b5c369fa4c0cda088630d17a635f1dcdb4b5501f6077996934fab1690e2b"
-      ]
-    },
-    {
       "name": "fastrand",
       "version": "2.5.0",
       "declaredLicense": "Apache-2.0 OR MIT",
@@ -504,16 +472,6 @@
       "licenseTexts": [
         "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
         "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
-      ]
-    },
-    {
-      "name": "globwalk",
-      "version": "0.9.1",
-      "declaredLicense": "MIT",
-      "repository": "https://github.com/gilnaa/globwalk",
-      "licenseSource": null,
-      "licenseTexts": [
-        "3234ac55816264ee7b6c7ee27efd61cf0a1fe775806870e3d9b4c41ea73c5cb1"
       ]
     },
     {
@@ -693,28 +651,6 @@
       ]
     },
     {
-      "name": "ignore",
-      "version": "0.4.24",
-      "declaredLicense": "Unlicense OR MIT",
-      "repository": "https://github.com/BurntSushi/ripgrep/tree/master/crates/ignore",
-      "licenseSource": null,
-      "licenseTexts": [
-        "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
-        "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
-      ]
-    },
-    {
-      "name": "ignore",
-      "version": "0.4.33",
-      "declaredLicense": "Unlicense OR MIT",
-      "repository": "https://github.com/BurntSushi/ripgrep/tree/master/crates/ignore",
-      "licenseSource": null,
-      "licenseTexts": [
-        "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
-        "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
-      ]
-    },
-    {
       "name": "indexmap",
       "version": "2.14.2",
       "declaredLicense": "Apache-2.0 OR MIT",
@@ -769,17 +705,6 @@
       ]
     },
     {
-      "name": "lazy_static",
-      "version": "1.5.1",
-      "declaredLicense": "MIT OR Apache-2.0",
-      "repository": "https://github.com/rust-lang-nursery/lazy-static.rs",
-      "licenseSource": null,
-      "licenseTexts": [
-        "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
-        "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
-      ]
-    },
-    {
       "name": "libc",
       "version": "0.2.192",
       "declaredLicense": "MIT OR Apache-2.0",
@@ -824,16 +749,6 @@
       ]
     },
     {
-      "name": "matchers",
-      "version": "0.2.0",
-      "declaredLicense": "MIT",
-      "repository": "https://github.com/hawkw/matchers",
-      "licenseSource": null,
-      "licenseTexts": [
-        "a47129d738752a6ae52247fea645b42cb320d19e9327f1eb2d1a7f99d9455ad3"
-      ]
-    },
-    {
       "name": "memchr",
       "version": "2.8.3",
       "declaredLicense": "Unlicense OR MIT",
@@ -845,26 +760,6 @@
       ]
     },
     {
-      "name": "nom",
-      "version": "8.0.0",
-      "declaredLicense": "MIT",
-      "repository": "https://github.com/rust-bakery/nom",
-      "licenseSource": null,
-      "licenseTexts": [
-        "4dbda04344456f09a7a588140455413a9ac59b6b26a1ef7cdf9c800c012d87f0"
-      ]
-    },
-    {
-      "name": "nom-language",
-      "version": "0.1.0",
-      "declaredLicense": "MIT",
-      "repository": "https://github.com/rust-bakery/nom",
-      "licenseSource": "https://raw.githubusercontent.com/rust-bakery/nom/2cec1b3e4c9ccac62c902d60c00de6d1549ccbe1/LICENSE",
-      "licenseTexts": [
-        "4dbda04344456f09a7a588140455413a9ac59b6b26a1ef7cdf9c800c012d87f0"
-      ]
-    },
-    {
       "name": "nonmax",
       "version": "0.5.5",
       "declaredLicense": "MIT OR Apache-2.0",
@@ -873,16 +768,6 @@
       "licenseTexts": [
         "c8b25bb75fd899b6f16794dc8173400f3221a204afb79cd39c3659c955029381",
         "a7a9cf0c93716fc4861165716257701f7363402abfe748bdac1a802cfcd2fa49"
-      ]
-    },
-    {
-      "name": "nu-ansi-term",
-      "version": "0.50.3",
-      "declaredLicense": "MIT",
-      "repository": "https://github.com/nushell/nu-ansi-term",
-      "licenseSource": null,
-      "licenseTexts": [
-        "284465860407420254e39be4e1bdcaaf2e7f2d18e06f9bab75bc75341a5d8501"
       ]
     },
     {
@@ -1358,17 +1243,6 @@
       ]
     },
     {
-      "name": "same-file",
-      "version": "1.0.6",
-      "declaredLicense": "Unlicense/MIT",
-      "repository": "https://github.com/BurntSushi/same-file",
-      "licenseSource": null,
-      "licenseTexts": [
-        "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
-        "cb3c929a05e6cbc9de9ab06a4c57eeb60ca8c724bef6c138c87d3a577e27aa14"
-      ]
-    },
-    {
       "name": "seize",
       "version": "0.5.1",
       "declaredLicense": "MIT",
@@ -1442,16 +1316,6 @@
       "licenseTexts": [
         "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
         "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
-      ]
-    },
-    {
-      "name": "sharded-slab",
-      "version": "0.1.7",
-      "declaredLicense": "MIT",
-      "repository": "https://github.com/hawkw/sharded-slab",
-      "licenseSource": null,
-      "licenseTexts": [
-        "eafbfa606bc005ed7fd2f623d65af17ffe4ef7c017221ac14405bf4140771ea9"
       ]
     },
     {
@@ -1588,20 +1452,10 @@
       "name": "tailpack",
       "version": "0.1.0",
       "declaredLicense": "Apache-2.0",
-      "repository": null,
+      "repository": "https://github.com/crosswind-labs/tailpack",
       "licenseSource": null,
       "licenseTexts": [
         "2ed51ed7b9908b47fc093309826abaa9828b30f4fcde80f927b8ca2a11c7cd25"
-      ]
-    },
-    {
-      "name": "tailwindcss-oxide",
-      "version": "0.1.0",
-      "declaredLicense": null,
-      "repository": null,
-      "licenseSource": "https://github.com/tailwindlabs/tailwindcss/blob/6db2a6d637ed12489f9fd5a64ca394d934eb14f4/LICENSE",
-      "licenseTexts": [
-        "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
       ]
     },
     {
@@ -1648,17 +1502,6 @@
       ]
     },
     {
-      "name": "thread_local",
-      "version": "1.1.10",
-      "declaredLicense": "MIT OR Apache-2.0",
-      "repository": "https://github.com/Amanieu/thread_local-rs",
-      "licenseSource": null,
-      "licenseTexts": [
-        "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
-        "c9a75f18b9ab2927829a208fc6aa2cf4e63b8420887ba29cdb265d6619ae82d5"
-      ]
-    },
-    {
       "name": "tinystr",
       "version": "0.8.4",
       "declaredLicense": "Unicode-3.0",
@@ -1691,26 +1534,6 @@
     {
       "name": "tracing-core",
       "version": "0.1.36",
-      "declaredLicense": "MIT",
-      "repository": "https://github.com/tokio-rs/tracing",
-      "licenseSource": null,
-      "licenseTexts": [
-        "898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1"
-      ]
-    },
-    {
-      "name": "tracing-log",
-      "version": "0.2.0",
-      "declaredLicense": "MIT",
-      "repository": "https://github.com/tokio-rs/tracing",
-      "licenseSource": null,
-      "licenseTexts": [
-        "898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1"
-      ]
-    },
-    {
-      "name": "tracing-subscriber",
-      "version": "0.3.23",
       "declaredLicense": "MIT",
       "repository": "https://github.com/tokio-rs/tracing",
       "licenseSource": null,
@@ -1806,28 +1629,6 @@
       "licenseTexts": [
         "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
         "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1"
-      ]
-    },
-    {
-      "name": "walkdir",
-      "version": "2.5.0",
-      "declaredLicense": "Unlicense/MIT",
-      "repository": "https://github.com/BurntSushi/walkdir",
-      "licenseSource": null,
-      "licenseTexts": [
-        "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
-        "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
-      ]
-    },
-    {
-      "name": "winapi-util",
-      "version": "0.1.11",
-      "declaredLicense": "Unlicense OR MIT",
-      "repository": "https://github.com/BurntSushi/winapi-util",
-      "licenseSource": null,
-      "licenseTexts": [
-        "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
-        "cb3c929a05e6cbc9de9ab06a4c57eeb60ca8c724bef6c138c87d3a577e27aa14"
       ]
     },
     {
@@ -2052,5 +1853,9 @@
         "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       ]
     }
-  ]
+  ],
+  "extractor": {
+    "source": "https://github.com/tailwindlabs/tailwindcss/tree/6db2a6d637ed12489f9fd5a64ca394d934eb14f4/crates/oxide",
+    "licenseSha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+  }
 }

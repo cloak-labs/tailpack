@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: 24
+      - run: python3 scripts/vendor-oxide.py --check
+      - run: node scripts/check-notices.mjs
       - run: rustup toolchain install 1.89.0 --profile minimal
       - run: cargo +1.89.0 test --locked
       - run: cargo +stable fmt --check
@@ -28,6 +30,17 @@ jobs:
       - run: cargo +stable test --locked
       - run: cargo +stable build --locked
       - run: node scripts/test-css.mjs --install-browser
+      - name: Install and run the actual Cargo archive
+        run: |
+          cargo +stable package --locked
+          archive=$(find target/package -maxdepth 1 -name 'tailpack-*.crate' -print -quit)
+          mkdir "$RUNNER_TEMP/crate"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/crate" --strip-components=1
+          cd "$RUNNER_TEMP/crate"
+          python3 scripts/vendor-oxide.py --check
+          cargo +stable install --path . --root "$RUNNER_TEMP/installed"
+          cd "$RUNNER_TEMP"
+          installed/bin/tailpack demo --json | jq -e '.selected_without_sources == true'
 
   platform:
     if: github.event.pull_request.draft != true

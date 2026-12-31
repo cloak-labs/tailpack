@@ -1,5 +1,6 @@
 //! Export-aware declaration slicing. ASTs and arenas never escape a parse task.
 use crate::explain::{Edge, Query, SourceSpan, index_bindings};
+use crate::oxide::extractor::{Extracted, Extractor};
 use anyhow::{Result, bail};
 use oxc_allocator::Allocator;
 use oxc_ast::ast::*;
@@ -8,7 +9,6 @@ use oxc_parser::Parser;
 use oxc_semantic::{Scoping, SemanticBuilder};
 use oxc_span::{GetSpan, SourceType, Span};
 use std::collections::{BTreeMap, BTreeSet};
-use tailwindcss_oxide::extractor::{Extracted, Extractor};
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Dependency {

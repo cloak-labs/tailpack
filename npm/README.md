@@ -26,7 +26,9 @@ It needs the matching optional platform package. If your install omits it, run
 `npm install --include=optional` on the target machine. Other targets, including
 musl Linux, can build the source archive with Rust, Cargo and Git.
 
-[See the full configuration guide](https://github.com/cloak-labs/tailpack#configuration)
-and [ship a catalog with a component library](https://github.com/cloak-labs/tailpack/tree/main/examples/library).
+[See the full configuration guide](https://github.com/crosswind-labs/tailpack#configuration)
+and [ship a catalog with a component library](https://github.com/crosswind-labs/tailpack/tree/main/examples/library).
 
-Apache-2.0. Platform packages include their third-party notices and source archives.
+For a standalone CLI, see the [Homebrew and Cargo instructions](https://github.com/crosswind-labs/tailpack#install).
+
+Apache-2.0. The platform packages include third-party notices.

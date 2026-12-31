@@ -25,12 +25,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cloak-labs/tailpack.git",
+    "url": "git+https://github.com/crosswind-labs/tailpack.git",
     "directory": "npm"
   },
-  "homepage": "https://github.com/cloak-labs/tailpack#readme",
+  "homepage": "https://github.com/crosswind-labs/tailpack#readme",
   "bugs": {
-    "url": "https://github.com/cloak-labs/tailpack/issues"
+    "url": "https://github.com/crosswind-labs/tailpack/issues"
   },
   "keywords": [
     "tailwindcss",
