@@ -1,0 +1,45 @@
+{
+  "name": "@crosswindcss/tailpack",
+  "version": "0.1.0",
+  "description": "Select Tailwind classes by component export and trace each class back to source.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "tailpack": "bin/tailpack.mjs"
+  },
+  "files": [
+    "bin",
+    "schema",
+    "LICENSE",
+    "README.md"
+  ],
+  "optionalDependencies": {
+    "@crosswindcss/tailpack-darwin-arm64": "0.1.0",
+    "@crosswindcss/tailpack-darwin-x64": "0.1.0",
+    "@crosswindcss/tailpack-linux-arm64": "0.1.0",
+    "@crosswindcss/tailpack-linux-x64": "0.1.0",
+    "@crosswindcss/tailpack-win32-x64": "0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cloak-labs/tailpack.git",
+    "directory": "npm"
+  },
+  "homepage": "https://github.com/cloak-labs/tailpack#readme",
+  "bugs": {
+    "url": "https://github.com/cloak-labs/tailpack/issues"
+  },
+  "keywords": [
+    "tailwindcss",
+    "css",
+    "typescript",
+    "components",
+    "cli"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

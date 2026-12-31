@@ -1,0 +1,38 @@
+[package]
+name = "tailpack"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Generate portable, export-aware build-time className catalogs from JavaScript and TypeScript entry points"
+license = "Apache-2.0"
+repository = "https://github.com/cloak-labs/tailpack"
+readme = "README.md"
+keywords = ["tailwindcss", "typescript", "css", "catalog", "cli"]
+categories = ["command-line-utilities", "development-tools", "web-programming"]
+
+[dependencies]
+anyhow = "1"
+blake3 = "1"
+clap = { version = "4", features = ["derive"] }
+dunce = "1"
+globset = "0.4"
+glob = "0.3"
+oxc_allocator = "=0.95.0"
+oxc_ast = "=0.95.0"
+oxc_ast_visit = "=0.95.0"
+oxc_parser = "=0.95.0"
+oxc_semantic = "=0.95.0"
+oxc_span = "=0.95.0"
+oxc_resolver = "=11.11.0"
+pathdiff = "0.2"
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.157"
+tempfile = "3"
+# Upstream does not publish its Rust scanner to crates.io. Pin the official
+# implementation rather than inventing a subtly incompatible utility grammar.
+tailwindcss-oxide = { git = "https://github.com/tailwindlabs/tailwindcss", rev = "6db2a6d637ed12489f9fd5a64ca394d934eb14f4" }
+
+[profile.release]
+lto = "thin"
+strip = true

@@ -1,0 +1,7 @@
+/kit/catalog.json
+/kit/*.tgz
+/app/node_modules/
+/app/index.html
+/app/used.txt
+/app/site.css
+/app/package-lock.json

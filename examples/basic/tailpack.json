@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "entries": {
+    "shell": { "path": "src/shell.tsx", "exports": ["Shell"] },
+    "hero": { "path": "src/components/index.ts", "exports": ["Hero"] },
+    "faq": { "path": "src/components/index.ts", "exports": ["FAQ"] }
+  },
+  "resolve": { "external": ["react", "react/*"] }
+}

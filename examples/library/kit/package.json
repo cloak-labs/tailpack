@@ -1,0 +1,12 @@
+{
+  "name": "@example/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./catalog.json": "./catalog.json"
+  },
+  "files": ["index.js", "components.js", "catalog.json"],
+  "scripts": { "prepack": "tailpack build --strict --output catalog.json" }
+}

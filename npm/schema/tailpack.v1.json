@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Tailpack configuration v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entries"],
+  "properties": {
+    "version": { "const": 1, "default": 1 },
+    "root": {
+      "type": "string",
+      "default": ".",
+      "description": "Base directory for paths and source globs, relative to this file."
+    },
+    "entries": {
+      "type": "object",
+      "description": "Names used by tailpack select and explain.",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "\\S" },
+      "additionalProperties": { "$ref": "#/definitions/entry" }
+    },
+    "candidates": {
+      "description": "Complete class tokens to include with every selected entry.",
+      "allOf": [{ "$ref": "#/definitions/candidates" }]
+    },
+    "resolve": { "$ref": "#/definitions/resolve" }
+  },
+  "definitions": {
+    "strings": { "type": "array", "items": { "type": "string" } },
+    "candidates": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "not": { "pattern": "\\s" } }
+    },
+    "entry": {
+      "type": "object",
+      "required": ["path"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "description": "Module path relative to root." },
+        "exports": {
+          "type": "array",
+          "default": ["*"],
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Named exports, default, * or JSON Pointer member selectors."
+        },
+        "candidates": { "$ref": "#/definitions/candidates" },
+        "sources": {
+          "description": "Additional files or globs, for example child templates or dynamic import targets.",
+          "allOf": [{ "$ref": "#/definitions/strings" }]
+        }
+      }
+    },
+    "resolve": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "aliases": { "type": "object", "additionalProperties": { "type": "string" } },
+        "tsconfig": { "type": ["string", "null"] },
+        "external": { "$ref": "#/definitions/strings" },
+        "external_exports": {
+          "type": "object",
+          "description": "Exports supplied separately by specifier or resolved root-relative path.",
+          "additionalProperties": { "$ref": "#/definitions/strings" }
+        },
+        "conditions": { "$ref": "#/definitions/strings" },
+        "extensions": { "$ref": "#/definitions/strings" },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["from", "to"],
+            "additionalProperties": false,
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "imported_from": { "type": ["string", "null"] },
+              "exclude_importers": { "$ref": "#/definitions/strings" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
