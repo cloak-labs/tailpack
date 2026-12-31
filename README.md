@@ -11,34 +11,39 @@ your own theme. Tailpack runs locally and never executes your application.
 
 ## Try it
 
-From a checkout, use Git and Rust 1.89 or newer. The first build fetches
-the pinned Tailwind extractor.
-
-```sh
-cargo install --path . --locked
-tailpack demo
-```
-
-Try the [demo](examples/basic) offline after installation. It builds a
-catalog, removes the sources and checks that the selection still works.
-Switching from Hero to FAQ drops Button’s hover rule.
+Choose [npm](#npm) for a prebuilt CLI or [Cargo](#cargo) to build it from
+source. Both run the same [offline demo](examples/basic). It builds a
+catalog, removes the temporary sources and repeats the selection. Switching
+from Hero to FAQ drops Button’s hover rule.
 
 ### npm
 
-[Check the npm release](https://www.npmjs.com/package/@crosswindcss/tailpack)
-before using these commands. With Node 22 or newer, install the scoped
-package in your app. The unscoped npm package belongs to another project.
+With Node 22 or newer, install [`@crosswindcss/tailpack`](https://www.npmjs.com/package/@crosswindcss/tailpack)
+in your app. The unscoped `tailpack` package belongs to another project.
 
 ```sh
 npm install -D @crosswindcss/tailpack
 npm exec --offline -- tailpack demo
 ```
 
-Keep optional dependencies enabled. The wrapper selects a binary for macOS
-or Linux (glibc 2.34 or newer) on x64 or arm64, or Windows x64. For other
-systems, including musl Linux, use the Cargo instructions above. The Rust
-extractor is pinned to a Git commit, so installing by crate name from
-crates.io is unavailable.
+Keep optional dependencies enabled. npm installs the matching binary for
+macOS or Linux (glibc 2.34 or newer) on x64 or arm64, or Windows x64.
+For other systems, including musl Linux, use Cargo.
+
+### Cargo
+
+With Git and Rust 1.89 or newer, install the [tagged release](https://github.com/cloak-labs/tailpack/releases/tag/v0.1.0)
+from any directory. Cargo fetches the source and builds the standalone CLI.
+
+```sh
+cargo install --git https://github.com/cloak-labs/tailpack --tag v0.1.0 --locked
+tailpack demo
+```
+
+Tailpack depends on a pinned Git revision of Tailwind’s Rust extractor,
+which is unavailable on crates.io. Use the Git command above instead of
+`cargo install tailpack`. To install a local checkout, run
+`cargo install --path . --locked` from its root.
 
 ## Try the editable example
 
