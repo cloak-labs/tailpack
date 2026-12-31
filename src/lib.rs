@@ -1,6 +1,7 @@
 mod analyze;
 pub mod config;
 pub mod explain;
+mod oxide;
 
 use analyze::{Dependency, Export, Module};
 use anyhow::{Context, Result, bail, ensure};
@@ -327,8 +328,7 @@ impl Builder<'_> {
             if let Some(extension) = template_extension(path) {
                 let source = std::str::from_utf8(&bytes)
                     .with_context(|| format!("template {display} must be UTF-8"))?;
-                let input =
-                    tailwindcss_oxide::scanner::pre_process_input(source.as_bytes(), extension);
+                let input = oxide::scanner::pre_process_input(source.as_bytes(), extension);
                 let candidates = analyze::extract(&input);
                 if let Some(trace) = trace.as_deref_mut() {
                     trace.file(source, &input, &candidates);
