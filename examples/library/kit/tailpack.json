@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "entries": {
+    "button": { "path": "index.js", "exports": ["Button"] },
+    "dialog": { "path": "index.js", "exports": ["Dialog"] }
+  }
+}
