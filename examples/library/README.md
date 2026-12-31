@@ -8,7 +8,8 @@ installed package’s `catalog.json` subpath and selects only `button`.
 It checks that the hover and disabled states survived and that Dialog’s
 backdrop utility stayed out.
 
-Run from this directory with Node, npm and the `tailpack` binary on PATH.
+Run from this directory with Node and npm. Install `@crosswindcss/tailpack`
+in a parent project or put the standalone `tailpack` binary on PATH.
 The package is private. These commands pack and install locally, even offline.
 
 ```sh

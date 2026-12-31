@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { cp, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { delimiter, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { checkWrapperArchive, npm, readWrapper } from "./distribution.mjs";
@@ -107,15 +107,15 @@ try {
     "app/build.js",
   ])
     await cp(join(crate, "examples/library", path), join(library, path));
-  const tools = { ...env, PATH: `${join(installed, "bin")}${delimiter}${env.PATH}` };
-  npm(["pack", "--offline", "--ignore-scripts=false"], kit, tools);
+  // Let npm resolve the installed CLI from the parent project's node_modules/.bin.
+  npm(["pack", "--offline", "--ignore-scripts=false"], kit, env);
   npm(
     [...install, "--offline", "--no-save", "--no-package-lock", join(kit, "example-ui-1.0.0.tgz")],
     consumer,
-    tools,
+    env,
   );
   await rename(kit, join(folder, "hidden kit"));
-  npm(["run", "build"], consumer, tools);
+  npm(["run", "build"], consumer, env);
   assert.match(await readFile(join(consumer, "used.txt"), "utf8"), /cursor-not-allowed/);
   await rename(installed, join(folder, "missing platform"));
   assert.throws(

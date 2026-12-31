@@ -3,8 +3,18 @@ import { readFileSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { Button } from "@example/ui"
 
-const catalog = createRequire(import.meta.url).resolve("@example/ui/catalog.json")
-execFileSync("tailpack", [
+const require = createRequire(import.meta.url)
+const catalog = require.resolve("@example/ui/catalog.json")
+// Node can't execute npm's Windows .cmd shim with execFileSync.
+// Use the local launcher when installed, or the standalone binary on PATH.
+let launcher
+try {
+  launcher = require.resolve("@crosswindcss/tailpack/bin/tailpack.mjs")
+} catch (error) {
+  if (error.code !== "MODULE_NOT_FOUND") throw error
+}
+execFileSync(launcher ? process.execPath : "tailpack", [
+  ...(launcher ? [launcher] : []),
   "select", "--catalog", catalog, "--entry", "button", "--output", "used.txt",
 ], { stdio: "inherit" })
 
